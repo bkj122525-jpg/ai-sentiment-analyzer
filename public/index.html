@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Analyzer | 감성 분석 서비스</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- 메인 스타일시트 연결 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 01. Header: 상단 로고 및 메뉴 -->
+    <header class="header">
+        <nav class="container nav-bar">
+            <div class="logo">
+                <a href="/">AI Sentiment Analyzer</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#intro">서비스 소개</a></li>
+                <li><a href="#how-to">사용 방법</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 02. Hero Section: 메인 제목 및 설명 -->
+        <section class="hero">
+            <div class="container text-center">
+                <h1 class="hero-title">AI 감성 분석 서비스</h1>
+                <p class="hero-description">
+                    텍스트를 입력하면 AI가 문장의 감성을 긍정, 부정, 중립으로 분석합니다.
+                </p>
+                
+                <!-- 03. Input Card: 사용자 입력 영역 -->
+                <div class="card input-card mt-6">
+                    <textarea 
+                        id="sentimentText" 
+                        placeholder="분석하고 싶은 문장을 입력하세요. 예: 오늘 서비스가 정말 만족스러웠어요."
+                        maxlength="1000"
+                    ></textarea>
+                    <div class="input-info mt-2">
+                        <span id="charCount">0 / 1,000</span>
+                        <p id="errorMessage" class="error-text mt-1"></p>
+                    </div>
+                    <button id="analyzeButton" class="button-primary mt-4">감성분석</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. Info Cards: 감성 분석 안내 카드 -->
+        <section id="how-to" class="info-section mt-9 mb-9">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="card info-card">
+                        <div class="info-icon">😊</div>
+                        <h3>긍정 분석</h3>
+                        <p>만족, 기대, 칭찬, 호의적인 표현을 감지합니다.</p>
+                    </div>
+                    <div class="card info-card">
+                        <div class="info-icon">☹️</div>
+                        <h3>부정 분석</h3>
+                        <p>불만, 실망, 분노, 비판적인 표현을 감지합니다.</p>
+                    </div>
+                    <div class="card info-card">
+                        <div class="info-icon">😐</div>
+                        <h3>중립 분석</h3>
+                        <p>감정 표현이 약하거나 정보 전달 중심의 문장을 분류합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 05. Result Modal: 분석 결과 팝업 -->
+    <div id="resultModalBackdrop" class="modal-backdrop">
+        <div id="resultModal" class="modal">
+            <h2 class="modal-title">분석 결과</h2>
+            <div class="modal-content mt-4">
+                <div class="sentiment-result">
+                    <span id="resultLabel" class="sentiment-badge">긍정</span>
+                    <span id="resultConfidence" class="confidence-text">신뢰도 92%</span>
+                </div>
+                <hr class="modal-divider mt-4">
+                <p id="resultReason" class="reason-text mt-4">
+                    문장에 긍정적인 표현이 포함되어 있습니다.<br>
+                    전반적인 어조가 호의적이며 불만 표현이 없습니다.
+                </p>
+            </div>
+            <div class="modal-actions mt-6">
+                <button id="modalConfirmButton" class="button-primary">확인</button>
+            </div>
+            <!-- 우측 상단 닫기 버튼 (X) -->
+            <button id="modalCloseButton" class="modal-close">&times;</button>
+        </div>
+    </div>
+
+    <!-- 06. Footer: 하단 정보 -->
+    <footer class="footer mt-9">
+        <div class="container text-center">
+            <p>&copy; 2026 AI Sentiment Analyzer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- CSS 파일에 추가할 보조 스타일들 (index.html 전용 레이아웃) -->
+    <style>
+        .header {
+            background: var(--color-white);
+            box-shadow: var(--shadow-nav);
+            padding: var(--space-3) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-starbucks-green);
+        }
+        .nav-menu {
+            display: flex;
+            gap: var(--space-4);
+        }
+        .nav-menu a {
+            font-size: var(--text-small);
+            font-weight: 600;
+            color: var(--color-text-sub);
+            transition: color 0.2s;
+        }
+        .nav-menu a:hover { color: var(--color-starbucks-green); }
+
+        .hero {
+            padding: var(--space-8) 0;
+            background: var(--color-warm-bg);
+        }
+        .hero-title {
+            font-size: var(--text-h1);
+            color: var(--color-starbucks-green);
+            margin-bottom: var(--space-2);
+        }
+        .hero-description {
+            color: var(--color-text-sub);
+            font-size: var(--text-body);
+        }
+
+        .input-card {
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        textarea {
+            width: 100%;
+            height: 180px;
+            border: 1px solid var(--color-ceramic-bg);
+            border-radius: var(--radius-card);
+            padding: var(--space-3);
+            font-family: inherit;
+            font-size: var(--text-body);
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        textarea:focus { border-color: var(--color-green-accent); }
+        .input-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: var(--text-small);
+            color: var(--color-text-sub);
+        }
+        .error-text { color: var(--color-error); }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-4);
+        }
+        .info-card { text-align: center; }
+        .info-icon { font-size: 40px; margin-bottom: var(--space-2); }
+        .info-card h3 { color: var(--color-house-green); margin-bottom: var(--space-1); }
+
+        .sentiment-badge {
+            font-size: var(--text-h2);
+            font-weight: 700;
+            color: var(--color-positive);
+        }
+        .confidence-text {
+            font-size: var(--text-body);
+            color: var(--color-text-sub);
+            margin-left: var(--space-2);
+        }
+        .modal-divider { border: 0; border-top: 1px solid var(--color-warm-bg); }
+        .modal-close {
+            position: absolute;
+            top: var(--space-3);
+            right: var(--space-3);
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-text-sub);
+        }
+        
+        .footer {
+            padding: var(--space-6) 0;
+            background: var(--color-house-green);
+            color: var(--color-text-white-soft);
+            font-size: var(--text-small);
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; } /* 모바일에서 메뉴 숨김 (간소화) */
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- 프론트엔드 로직 연결 -->
+    <script src="js/app.js"></script>
+</body>
+</html>
